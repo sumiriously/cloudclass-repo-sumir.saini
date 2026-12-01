@@ -4,6 +4,8 @@ This repository is used by Sumir Saini for exercises for the Managing Web Applic
 
 Full documentation of features, configuration, and challenges is in [DOCUMENTATION.md](DOCUMENTATION.md).
 
+The final presentation is [PRESENTATION.md](PRESENTATION.md), with the same slides in [PRESENTATION.pptx](PRESENTATION.pptx) and [PRESENTATION.pdf](PRESENTATION.pdf).
+
 ## Run the shop
 
 ```bash

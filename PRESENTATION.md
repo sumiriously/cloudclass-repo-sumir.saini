@@ -1,0 +1,80 @@
+# Tiki Surf Shop — Final presentation
+
+Sumir Saini · Managing Web Applications
+
+The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
+
+## Slide 1 — Problem, customer, and value
+
+**Problem.** A small shop can show products and take a cart, then lose the sale when the session ends. There is nothing to pack, no receipt file, and no way to see whether the running site is healthy.
+
+**Ideal customer.** An independent surf shop: one owner, one employee, and surfers who want boards and accessories. The shopper should be able to check out without creating an account first. The employee should be able to see every order.
+
+**Value.** Browse, keep a cart, and place an order in the browser. The order, the line items, and a receipt remain after the cart is cleared. Staff move the order from placed to delivered. While the process is running, staff can see requests, errors, and repeated failed sign-ins.
+
+## Slide 2 — Methods and features
+
+**Methods**
+
+- Flask application factory, blueprints, and a session cart
+- Passwords stored as hashes. Session cookies are HTTP-only
+- SQLite by default, with Postgres available through `DATABASE_URL`
+- pytest, GitHub Actions on Python 3.11, and a Docker image
+- DigitalOcean Spaces for receipt files when the keys are set
+
+**Features**
+
+- Public catalog with category filters, product pages, and a cart capped at 20 of one item
+- Checkout saves the order and redirects, so a refresh does not place a second order
+- A customer sees orders for their email. The staff account sees every order and sets the status
+- Each order writes a receipt to Spaces, or to a local file when Spaces is not configured
+- `/ui/monitor` shows uptime, request counts, errors, and failed sign-ins for the staff account
+- A separate round-robin demo spreads requests across four local copies
+
+## Slide 3 — Code review, challenges, and solutions
+
+**What holds up**
+
+- A wrong password increments a counter. The password itself is not stored in the monitor
+- Order status changes and the monitor page require the staff account named by `ADMIN_EMAIL`
+- If the Spaces upload fails, the order is still saved and the receipt is written locally
+
+**Challenge and the fix**
+
+| Challenge | Solution |
+| --- | --- |
+| Checkout confirmed the sale and then forgot it | Save `Order` and `OrderItem` rows, then redirect to the confirmation |
+| The public catalog and the inventory table are two lists | The storefront still has products on an empty database. One shared catalog is future work |
+| Guests can check out | The order is tied to the email they type. That account can open it later |
+| The shop and the load-balancer demo both want port 5000 | Stop one before starting the other |
+| Monitor counts disappear when the process stops | Counts stay in memory on purpose, so request paths are not sent to another service |
+| The balancer does not add machines | It shows round-robin and skips a dead target. A cloud host would start the extra copies |
+
+AI was used to fine-tune the application code and these notes.
+
+## Slide 4 — Configuration and the test run
+
+Copy `ecommerce_app/.env.example` to `.env`. The settings that change behavior are `SECRET_KEY`, `DATABASE_URL`, `PORT`, `ADMIN_EMAIL`, and the Spaces key, secret, bucket, and region. `.env` is not committed.
+
+The shop suite passed 28 tests, covering accounts, the catalog and cart, orders, the Spaces fallback, and the monitor. GitHub Actions runs that suite on every push to `main`.
+
+There is no public live URL. GitHub Pages serves files, and this shop needs a running Python process. A host such as a DigitalOcean Droplet or App Platform can run `python run.py` with the same variables.
+
+The staff monitor, captured in a local browser, is `ecommerce_app/screenshots/01-monitor.png`. The storefront is `ecommerce_app/screenshots/02-shop-home.png`.
+
+## Slide 5 — How a request moves
+
+```mermaid
+flowchart LR
+  shopper[Shopper] --> shop[Flask shop]
+  shop --> cart[Session cart]
+  shop --> orders[Saved order]
+  orders --> db[SQLite or Postgres]
+  orders --> receipt[Receipt file]
+  receipt --> spaces[Spaces or local disk]
+  staff[Staff] --> monitor[In-memory monitor]
+  browser[Browser] --> balancer[Balancer :8000]
+  balancer --> copies[app1 to app4]
+```
+
+The shop is the product. The balancer is a separate lesson: one entry point, four copies, next healthy target each time. The two programs do not share a database, and they should not run on port 5000 at the same time.

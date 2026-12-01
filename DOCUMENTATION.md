@@ -137,7 +137,9 @@ cd ecommerce_app
 ../venv/bin/python -m pytest -q tests/
 ```
 
-GitHub Actions (`.github/workflows/test.yml`) installs `ecommerce_app/requirements.txt` on Python 3.11 and runs that test suite on every push and pull request to `main`. `.github/workflows/docker-build.yml` builds the image and does not push it.
+GitHub Actions (`.github/workflows/test.yml`) installs `ecommerce_app/requirements.txt` on Python 3.11 and runs that suite on every push and pull request to `main`. A local run of that suite passed 28 tests. The run also prints `datetime.utcnow()` deprecation warnings in order timestamps. The orders still save. `.github/workflows/docker-build.yml` builds the image and does not push it.
+
+The five-slide final presentation is `PRESENTATION.md`, `PRESENTATION.pptx`, and `PRESENTATION.pdf`.
 
 ## 4. Challenges
 
@@ -172,7 +174,7 @@ ecommerce_app/
   app/monitor.py         in-memory request and failed-sign-in counters
   app/routes/            auth, product API, and browser pages
   app/templates/         Tiki Surf Shop pages, including the staff monitor
-  screenshots/           local browser capture of the monitor
+  screenshots/           local browser captures of the shop and monitor
   tests/                 auth, products, shop, orders, and monitor
 load_balancing/
   load_balancer.py       round-robin proxy on port 8000
