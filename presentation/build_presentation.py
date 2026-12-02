@@ -134,7 +134,9 @@ def build_pptx():
         as_bullets([
             "An independent surf shop owner, with one employee.",
             "They sell boards and accessories to local surfers.",
-            "The owner relies on a site that is fast, reliable, and secure.",
+            "Fast: the pages have to answer quickly during the day.",
+            "Reliable: a sale has to stay even if one process stops.",
+            "Secure: passwords stay hashed, and only staff see every order.",
             "A one-time buyer can purchase without logging in.",
             "A repeat customer can return with the same email and see past orders.",
         ]),
@@ -143,10 +145,9 @@ def build_pptx():
     bullet_card(
         slide1, 8.9, 1.4, 4.0, 5.45, "Value",
         as_bullets([
-            "Small server-rendered pages load quickly.",
-            "The order and receipt stay after checkout.",
-            "Passwords are hashed. Only staff see every order and the monitor.",
-            "Another copy can take traffic if one process stops.",
+            "Fast: small server-rendered pages load quickly.",
+            "Reliable: the order and receipt stay, and another copy can take traffic.",
+            "Secure: passwords are hashed. Only staff see every order and the monitor.",
         ]),
         space_after=14,
     )
@@ -320,8 +321,13 @@ def build_pdf():
         "•  Boards and accessories for",
         "   local surfers.",
         "",
-        "•  The owner needs a site that",
-        "   is fast, reliable, and secure.",
+        "•  Fast: pages answer quickly.",
+        "",
+        "•  Reliable: the sale stays if",
+        "   one process stops.",
+        "",
+        "•  Secure: passwords are hashed.",
+        "   Only staff see every order.",
         "",
         "•  A one-time buyer can purchase",
         "   without logging in.",
@@ -330,16 +336,13 @@ def build_pdf():
         "   the same email and past orders.",
     ])
     card(8.9, 1.45, 4.0, 5.4, "Value", [
-        "•  Small pages load quickly.",
+        "•  Fast: small pages load quickly.",
         "",
-        "•  The order and receipt stay",
-        "   after checkout.",
+        "•  Reliable: the order stays, and",
+        "   another copy can take traffic.",
         "",
-        "•  Passwords are hashed. Only",
-        "   staff see every order.",
-        "",
-        "•  Another copy can take traffic",
-        "   if one process stops.",
+        "•  Secure: passwords are hashed.",
+        "   Only staff see every order.",
     ])
     pdf.showPage()
 

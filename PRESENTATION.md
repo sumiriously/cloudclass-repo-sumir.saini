@@ -12,14 +12,19 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 - One process is a single point of failure, with no view of whether the site is healthy.
 - Staff have no warning when someone keeps trying the wrong password.
 
-**Ideal customer.** The owner of an independent surf shop, with one employee, selling boards and accessories to local surfers. The owner relies on the site during the day: pages have to load quickly, checkout has to stay up, and customer orders have to stay private. A one-time buyer can purchase without logging in. A repeat customer can come back, sign in with the same email, and see earlier orders. Only the owner’s staff account should see every order.
+**Ideal customer.** The owner of an independent surf shop, with one employee, selling boards and accessories to local surfers.
 
-**Value.** The shop is built to be fast, reliable, and secure.
+- Fast: the pages have to answer quickly during the day.
+- Reliable: a sale has to stay even if one process stops.
+- Secure: passwords stay hashed, and only staff see every order.
+- A one-time buyer can purchase without logging in.
+- A repeat customer can come back with the same email and see earlier orders.
 
-- Pages are small and server-rendered, so they load quickly.
-- The order and the receipt remain after the cart is cleared.
-- Passwords are hashed, and only staff can open every order and the monitor.
-- A second copy can take traffic if one process stops.
+**Value.**
+
+- Fast: pages are small and server-rendered, so they load quickly.
+- Reliable: the order and the receipt remain after checkout, and a second copy can take traffic if one process stops.
+- Secure: passwords are hashed, and only staff can open every order and the monitor.
 
 ## Slide 2 — Methods and features
 
