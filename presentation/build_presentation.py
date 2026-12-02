@@ -4,7 +4,8 @@ from pathlib import Path
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.oxml.ns import qn
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Emu, Inches, Pt
 from reportlab.lib.utils import ImageReader
@@ -57,6 +58,21 @@ def add_text(slide, left, top, width, height, lines, size=16, color=INK, bold=Fa
         run = paragraph.add_run()
         run.text = line
         set_run(run, size, color, bold)
+    return shape
+
+
+def arrow(slide, x1, y1, x2, y2):
+    shape = slide.shapes.add_connector(
+        MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2)
+    )
+    shape.line.color.rgb = rgb(INK)
+    shape.line.width = Pt(1.75)
+    line = shape.line._get_or_add_ln()
+    tail = line.makeelement(qn("a:tailEnd"))
+    tail.set("type", "triangle")
+    tail.set("w", "med")
+    tail.set("len", "med")
+    line.append(tail)
     return shape
 
 
@@ -191,22 +207,36 @@ def build_pptx():
         slide4.shapes.add_picture(str(SHOT), Inches(6.8), Inches(1.5), Inches(6.05), Inches(5.2))
 
     chrome(slide5, 5, "How a request moves")
+    box_w, box_h = 1.85, 0.7
     nodes = [
-        (0.45, 1.7, "Shopper", DEEP),
-        (2.55, 1.7, "Flask shop", TEAL),
-        (4.85, 1.55, "Session cart", CORAL),
-        (4.85, 2.55, "Saved order", CORAL),
-        (7.35, 1.55, "SQLite / Postgres", DEEP),
-        (7.35, 2.55, "Receipt file", DEEP),
-        (10.05, 2.55, "Spaces or disk", TEAL),
-        (0.45, 4.15, "Staff", DEEP),
-        (2.55, 4.15, "Monitor", TEAL),
-        (6.3, 5.35, "Balancer :8000", CORAL),
-        (9.15, 5.35, "app1 … app4", DEEP),
+        (0.4, 1.72, "Shopper", DEEP),
+        (2.7, 1.72, "Flask shop", TEAL),
+        (5.05, 1.42, "Session cart", CORAL),
+        (5.05, 2.48, "Saved order", CORAL),
+        (7.45, 1.42, "SQLite / Postgres", DEEP),
+        (7.45, 2.48, "Receipt file", DEEP),
+        (10.15, 2.48, "Spaces or disk", TEAL),
+        (0.4, 4.15, "Staff", DEEP),
+        (2.7, 4.15, "Monitor", TEAL),
+        (6.15, 5.35, "Balancer :8000", CORAL),
+        (8.85, 5.35, "app1 … app4", DEEP),
     ]
+    mid = box_h / 2
+    links = [
+        ((0.4 + box_w, 1.72 + mid), (2.7, 1.72 + mid)),
+        ((2.7 + box_w, 1.72 + 0.22), (5.05, 1.42 + mid)),
+        ((2.7 + box_w, 1.72 + 0.48), (5.05, 2.48 + mid)),
+        ((5.05 + box_w, 1.42 + mid), (7.45, 1.42 + mid)),
+        ((5.05 + box_w, 2.48 + mid), (7.45, 2.48 + mid)),
+        ((7.45 + box_w, 2.48 + mid), (10.15, 2.48 + mid)),
+        ((0.4 + box_w, 4.15 + mid), (2.7, 4.15 + mid)),
+        ((6.15 + box_w, 5.35 + mid), (8.85, 5.35 + mid)),
+    ]
+    for (x1, y1), (x2, y2) in links:
+        arrow(slide5, x1, y1, x2, y2)
     for left, top, label, fill in nodes:
-        rect(slide5, left, top, 1.9, 0.72, fill)
-        add_text(slide5, left, top + 0.18, 1.9, 0.4, [label], 13, WHITE, True, PP_ALIGN.CENTER)
+        rect(slide5, left, top, box_w, box_h, fill)
+        add_text(slide5, left, top + 0.16, box_w, 0.4, [label], 13, WHITE, True, PP_ALIGN.CENTER)
     add_text(
         slide5, 0.5, 6.35, 12.3, 0.7,
         ["The shop is the product. The balancer is a separate lesson: one entry point, four copies, next healthy target. They do not share a database."],
@@ -362,24 +392,65 @@ def build_pdf():
     pdf.showPage()
 
     frame(5, "How a request moves")
+    import math
+
+    def pdf_arrow(x1, y1, x2, y2):
+        pdf.setStrokeColorRGB(*pdf_color(INK))
+        pdf.setFillColorRGB(*pdf_color(INK))
+        pdf.setLineWidth(1.6)
+        start_x, start_y = x1 * 72, ty(y1)
+        end_x, end_y = x2 * 72, ty(y2)
+        angle = math.atan2(end_y - start_y, end_x - start_x)
+        head = 9
+        line_x = end_x - head * math.cos(angle)
+        line_y = end_y - head * math.sin(angle)
+        pdf.line(start_x, start_y, line_x, line_y)
+        wing = 4.5
+        path = pdf.beginPath()
+        path.moveTo(end_x, end_y)
+        path.lineTo(
+            end_x - head * math.cos(angle) + wing * math.sin(angle),
+            end_y - head * math.sin(angle) - wing * math.cos(angle),
+        )
+        path.lineTo(
+            end_x - head * math.cos(angle) - wing * math.sin(angle),
+            end_y - head * math.sin(angle) + wing * math.cos(angle),
+        )
+        path.close()
+        pdf.drawPath(path, fill=1, stroke=0)
+
+    box_w, box_h = 1.9, 0.68
     nodes = [
-        (0.45, 1.7, "Shopper", DEEP),
-        (2.7, 1.7, "Flask shop", TEAL),
-        (5.05, 1.5, "Session cart", CORAL),
-        (5.05, 2.6, "Saved order", CORAL),
-        (7.6, 1.5, "Database", DEEP),
-        (7.6, 2.6, "Receipt file", DEEP),
-        (10.2, 2.6, "Spaces or disk", TEAL),
-        (0.45, 4.2, "Staff", DEEP),
-        (2.7, 4.2, "Monitor", TEAL),
-        (6.4, 5.45, "Balancer :8000", CORAL),
-        (9.3, 5.45, "app1 to app4", DEEP),
+        (0.4, 1.72, "Shopper", DEEP),
+        (2.75, 1.72, "Flask shop", TEAL),
+        (5.15, 1.42, "Session cart", CORAL),
+        (5.15, 2.5, "Saved order", CORAL),
+        (7.55, 1.42, "Database", DEEP),
+        (7.55, 2.5, "Receipt file", DEEP),
+        (10.15, 2.5, "Spaces or disk", TEAL),
+        (0.4, 4.15, "Staff", DEEP),
+        (2.75, 4.15, "Monitor", TEAL),
+        (6.15, 5.35, "Balancer :8000", CORAL),
+        (8.9, 5.35, "app1 to app4", DEEP),
     ]
+    mid = box_h / 2
+    links = [
+        ((0.4 + box_w, 1.72 + mid), (2.75, 1.72 + mid)),
+        ((2.75 + box_w, 1.72 + 0.2), (5.15, 1.42 + mid)),
+        ((2.75 + box_w, 1.72 + 0.48), (5.15, 2.5 + mid)),
+        ((5.15 + box_w, 1.42 + mid), (7.55, 1.42 + mid)),
+        ((5.15 + box_w, 2.5 + mid), (7.55, 2.5 + mid)),
+        ((7.55 + box_w, 2.5 + mid), (10.15, 2.5 + mid)),
+        ((0.4 + box_w, 4.15 + mid), (2.75, 4.15 + mid)),
+        ((6.15 + box_w, 5.35 + mid), (8.9, 5.35 + mid)),
+    ]
+    for (x1, y1), (x2, y2) in links:
+        pdf_arrow(x1, y1, x2, y2)
     for left, top, label, fill in nodes:
-        fill_rect(left, top, 2.05, 0.7, fill, 8)
+        fill_rect(left, top, box_w, box_h, fill, 8)
         pdf.setFillColorRGB(*pdf_color(WHITE))
         pdf.setFont("Helvetica-Bold", 11)
-        pdf.drawCentredString((left + 1.025) * 72, ty(top + 0.28) - 4, label)
+        pdf.drawCentredString((left + box_w / 2) * 72, ty(top + 0.26) - 4, label)
     wrap(0.5, 6.45, 12, [
         "The shop is the product. The balancer is a separate lesson: one entry point,",
         "four copies, next healthy target. They do not share a database.",
