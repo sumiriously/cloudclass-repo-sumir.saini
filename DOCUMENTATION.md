@@ -52,6 +52,38 @@ Responses include `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`
 
 `load_balancing/` runs four copies of a small page and one round-robin balancer on port 8000. A down target is skipped. `/pool` lists the targets and whether each health check passed. The extra processes are started by hand. A cloud platform would start them from a metric such as CPU or request rate.
 
+## Cloud integration
+
+The shop is written so a host can attach cloud services with environment variables. This submission runs locally. Spaces keys are not set, so receipts stay on disk, and there is no public URL. The integrations below are in the code and turn on when the matching settings are present.
+
+**Object storage (DigitalOcean Spaces).** `ecommerce_app/app/spaces.py` talks to Spaces with the S3-compatible API in `boto3`. A receipt is a private text object at `orders/order-<id>.txt`. The upload runs only when `SPACES_KEY`, `SPACES_SECRET`, `SPACES_BUCKET`, and `SPACES_REGION` are all set. `SPACES_ENDPOINT` can override the regional URL. If those values are blank, or the upload fails, the same file is written under `ecommerce_app/instance/receipts/` and the order is still saved. A later download tries Spaces first and then the local file. The order page says “DigitalOcean Spaces” or “local storage.”
+
+**Managed database (Postgres).** SQLAlchemy uses `DATABASE_URL`. The default is a SQLite file, `sqlite:///ecommerce.db`, which is what local runs and the tests use. Setting `DATABASE_URL` to a Postgres URL, with `psycopg2`, points the same models at a hosted database. Tables are created on startup with `db.create_all()` when the app is not under test. There is no Alembic migration history in the repository.
+
+**Container image.** `ecommerce_app/Dockerfile` is `python:3.11-slim` and starts with `python run.py`, the same command as a local run. GitHub Actions builds that image on every push and pull request to `main` and does not push it to a registry (`.github/workflows/docker-build.yml`). A Droplet or App Platform can run the image. The SQLite file inside the container disappears when the container is removed, so a cloud run should set `DATABASE_URL` to Postgres and mount nothing for the catalog database. Receipts still belong in Spaces, not in the container filesystem.
+
+**Continuous integration.** `.github/workflows/test.yml` checks out the repo on Ubuntu, installs the requirements, and runs pytest on Python 3.11 for every push and pull request to `main`.
+
+**Health check for a platform or balancer.** `GET /health` is public and returns `status`, `uptime_seconds`, and `requests`. It does not include paths or failed sign-ins. A host can call that URL to decide whether the process is up. `SESSION_COOKIE_SECURE=true` is the switch for a site that sits behind HTTPS.
+
+**What this is not.** Checkout does not call a payment service. GitHub Pages cannot run Flask, so this repository has no live site. The monitor keeps counts in process memory and does not send them to a metrics service. The program in `load_balancing/` is a local round-robin lesson: four copies of one page, a lock, and a skip when a target does not answer. It does not create machines, and it does not share the shop database.
+
+## Additional built-in features
+
+These sit on top of the catalog and the saved order.
+
+- A shopper can check out without an account. The order follows the email they type. Signing in later with that email shows the earlier orders. A different account cannot open them.
+- Checkout saves the order and then redirects. Refreshing the confirmation page does not place a second order.
+- The cart rejects a quantity of 0, refuses an out-of-stock catalog item, and caps one product at 20.
+- The shop page filters by category. Each product has its own page.
+- Inventory is a separate list. Signed-in users can add rows in the browser. The JSON API at `/products` lists products publicly and requires a login to create, update, or delete. The public catalog does not read those rows.
+- Staff can filter orders by status and move one through placed, processing, shipped, delivered, or cancelled.
+- The receipt download is limited to someone allowed to see that order.
+- Register, login, and logout exist as browser pages and as JSON endpoints.
+- Passwords are stored as hashes. Session cookies are HTTP-only with `SameSite=Lax`. Responses send `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Content-Security-Policy: default-src 'self'`. Request bodies are limited to 16 MB.
+- A failed sign-in increments a counter. The password and the attempted email are not stored. Three failures show a warning on the staff monitor.
+- `/ui/monitor` shows uptime, request totals, client errors, server errors, failed sign-ins, and the latest 15 requests. Static files are skipped. The same line is written to the application log. Counts reset when the process exits.
+
 ## Challenges Encountered
 
 **Checkout used to forget the order.** The first checkout cleared the cart and showed a confirmation. Nothing was saved. Saving `Order` and `OrderItem` rows fixed that, and the confirmation is a redirect so a refresh does not place a second order.

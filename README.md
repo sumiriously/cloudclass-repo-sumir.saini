@@ -6,6 +6,8 @@ Full documentation of features, configuration, challenges, and the final test pa
 
 The final presentation is [PRESENTATION.md](PRESENTATION.md), with the same slides in [PRESENTATION.pptx](PRESENTATION.pptx) and [PRESENTATION.pdf](PRESENTATION.pdf).
 
+Cloud integration and the extra built-in features are written up in [DOCUMENTATION.md](DOCUMENTATION.md): DigitalOcean Spaces for private receipt files, Postgres through `DATABASE_URL`, the Docker image, GitHub Actions, and the public `/health` check. Spaces is used only when its keys are set. Otherwise the receipt stays on the app server. Checkout does not charge a card, and this repository has no public URL.
+
 ## Run the shop
 
 ```bash
