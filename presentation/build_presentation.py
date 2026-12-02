@@ -168,7 +168,7 @@ def build_pptx():
             "Customers see their own email. Staff see every order and set the status.",
             "A receipt goes to Spaces, or to a local file when Spaces is off.",
             "Staff open /ui/monitor for uptime, errors, and failed sign-ins.",
-            "A practice demo, separate from the shop, runs four copies of one page. Each visit goes to the next copy.",
+            "A load balancer sends each visit to the next of four page copies.",
         ]),
     )
 
@@ -344,10 +344,8 @@ def build_pdf():
         "Customers see their email. Staff see every order.",
         "A receipt goes to Spaces, or to a local file.",
         "Staff open /ui/monitor for uptime, errors, and failures.",
-    ]) + [
-        "•  Not the shop: four copies of one page.",
-        "   Each visit goes to the next copy.",
-    ])
+        "A load balancer sends each visit to the next of four page copies.",
+    ]))
     pdf.showPage()
 
     frame(3, "Review, challenges, and fixes")

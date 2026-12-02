@@ -38,7 +38,7 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 - A customer sees orders for their email. The staff account sees every order and sets the status
 - Each order writes a receipt to Spaces, or to a local file when Spaces is not configured
 - `/ui/monitor` shows uptime, request counts, errors, and failed sign-ins for the staff account
-- A practice demo, separate from the shop, runs four copies of one page. Each visit is sent to the next copy.
+- A load balancer sends each visit to the next of four page copies.
 
 ## Slide 3 — Code review, challenges, and solutions
 
