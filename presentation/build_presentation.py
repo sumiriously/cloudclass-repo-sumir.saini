@@ -127,6 +127,7 @@ def build_pptx():
             "One process is a single point of failure, with no view of the running site.",
             "Staff get no warning when someone keeps trying the wrong password.",
         ]),
+        space_after=14,
     )
     bullet_card(
         slide1, 4.65, 1.4, 4.05, 5.45, "Ideal customer",
@@ -137,6 +138,7 @@ def build_pptx():
             "A one-time buyer can purchase without logging in.",
             "A repeat customer can return with the same email and see past orders.",
         ]),
+        space_after=14,
     )
     bullet_card(
         slide1, 8.9, 1.4, 4.0, 5.45, "Value",
@@ -146,6 +148,7 @@ def build_pptx():
             "Passwords are hashed. Only staff see every order and the monitor.",
             "Another copy can take traffic if one process stops.",
         ]),
+        space_after=14,
     )
 
     chrome(slide2, 2, "Methods and features")
@@ -171,6 +174,7 @@ def build_pptx():
             "Staff open /ui/monitor for uptime, errors, and failed sign-ins.",
             "A load balancer sends each visit to the next of four page copies.",
         ]),
+        space_after=14,
     )
 
     chrome(slide3, 3, "Review, challenges, and fixes")
@@ -302,29 +306,38 @@ def build_pdf():
     card(0.4, 1.45, 4.05, 5.4, "Problem", [
         "•  A cart can take the sale and",
         "   then forget it.",
+        "",
         "•  One process is a single point",
         "   of failure.",
+        "",
         "•  No warning when someone keeps",
         "   trying the wrong password.",
     ])
     card(4.65, 1.45, 4.05, 5.4, "Ideal customer", [
         "•  An independent surf shop",
         "   owner and one employee.",
+        "",
         "•  Boards and accessories for",
         "   local surfers.",
+        "",
         "•  The owner needs a site that",
         "   is fast, reliable, and secure.",
+        "",
         "•  A one-time buyer can purchase",
         "   without logging in.",
+        "",
         "•  A repeat customer returns with",
         "   the same email and past orders.",
     ])
     card(8.9, 1.45, 4.0, 5.4, "Value", [
         "•  Small pages load quickly.",
+        "",
         "•  The order and receipt stay",
         "   after checkout.",
+        "",
         "•  Passwords are hashed. Only",
         "   staff see every order.",
+        "",
         "•  Another copy can take traffic",
         "   if one process stops.",
     ])
@@ -351,14 +364,19 @@ def build_pdf():
         "•  Spaces stores the receipt file.",
         "   It runs only when the keys are set.",
     ])
-    card(6.85, 1.45, 6.05, 5.4, "What a shopper and the staff get", as_bullets([
-        "Catalog, filters, and a cart capped at 20 of one item.",
-        "Checkout saves the order, so a refresh does not order twice.",
-        "Customers see their email. Staff see every order.",
-        "A receipt goes to Spaces, or to a local file.",
-        "Staff open /ui/monitor for uptime, errors, and failures.",
-        "A load balancer sends each visit to the next of four page copies.",
-    ]))
+    card(6.85, 1.45, 6.05, 5.4, "What a shopper and the staff get", [
+        "•  Catalog, filters, and a cart capped at 20 of one item.",
+        "",
+        "•  Checkout saves the order, so a refresh does not order twice.",
+        "",
+        "•  Customers see their email. Staff see every order.",
+        "",
+        "•  A receipt goes to Spaces, or to a local file.",
+        "",
+        "•  Staff open /ui/monitor for uptime, errors, and failures.",
+        "",
+        "•  A load balancer sends each visit to the next of four page copies.",
+    ])
     pdf.showPage()
 
     frame(3, "Review, challenges, and fixes")
