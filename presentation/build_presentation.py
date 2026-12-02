@@ -38,7 +38,7 @@ def set_run(run, size, color, bold=False):
     run.font.color.rgb = rgb(color)
 
 
-def add_text(slide, left, top, width, height, lines, size=16, color=INK, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
+def add_text(slide, left, top, width, height, lines, size=16, color=INK, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, space_after=4):
     shape = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
     frame = shape.text_frame
     frame.word_wrap = True
@@ -54,7 +54,7 @@ def add_text(slide, left, top, width, height, lines, size=16, color=INK, bold=Fa
     for index, line in enumerate(lines):
         paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
         paragraph.alignment = align
-        paragraph.space_after = Pt(4)
+        paragraph.space_after = Pt(space_after)
         run = paragraph.add_run()
         run.text = line
         set_run(run, size, color, bold)
@@ -101,10 +101,10 @@ def as_bullets(items):
     return [f"•  {item}" for item in items]
 
 
-def bullet_card(slide, left, top, width, height, heading, items):
+def bullet_card(slide, left, top, width, height, heading, items, space_after=4):
     rect(slide, left, top, width, height, CARD)
     add_text(slide, left + 0.22, top + 0.16, width - 0.4, 0.36, [heading], 16, TEAL, True)
-    add_text(slide, left + 0.22, top + 0.55, width - 0.4, height - 0.7, items, 13, INK)
+    add_text(slide, left + 0.22, top + 0.55, width - 0.4, height - 0.7, items, 13, INK, space_after=space_after)
 
 
 def build_pptx():
@@ -159,6 +159,7 @@ def build_pptx():
             "Docker packs the app into an image that starts with the same python run.py command.",
             "Spaces is file storage for the receipt. The upload runs only when the keys are set.",
         ]),
+        space_after=14,
     )
     bullet_card(
         slide2, 6.85, 1.4, 6.05, 5.45, "What a shopper and the staff get",
@@ -334,14 +335,19 @@ def build_pdf():
         "•  The app factory builds Flask.",
         "   Blueprints group the routes.",
         "   The cart lives in the session.",
+        "",
         "•  A hash stands in for the password.",
         "   HTTP-only hides the cookie.",
+        "",
         "•  SQLite is the local file database.",
         "   DATABASE_URL switches it to Postgres.",
+        "",
         "•  pytest runs the tests. Actions reruns",
         "   them on each push, on Python 3.11.",
+        "",
         "•  Docker packs the app into an image",
         "   that starts with python run.py.",
+        "",
         "•  Spaces stores the receipt file.",
         "   It runs only when the keys are set.",
     ])
