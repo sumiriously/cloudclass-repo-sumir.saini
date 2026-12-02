@@ -152,12 +152,12 @@ def build_pptx():
     bullet_card(
         slide2, 0.4, 1.4, 6.2, 5.45, "How it is built",
         as_bullets([
-            "Flask application factory, blueprints, and a session cart.",
-            "Passwords are stored as hashes. Cookies are HTTP-only.",
-            "SQLite by default. Postgres through DATABASE_URL.",
-            "pytest and GitHub Actions on Python 3.11.",
-            "A Docker image runs the same python run.py command.",
-            "DigitalOcean Spaces stores the receipt when keys are set.",
+            "The app factory is the function that builds Flask. Blueprints group the routes. The cart lives in the session.",
+            "A hash stands in for the password and cannot be reversed. HTTP-only hides the cookie from page scripts.",
+            "SQLite is the local file database. DATABASE_URL points the same app at Postgres.",
+            "pytest runs the tests here. GitHub Actions reruns them on every push, on Python 3.11.",
+            "Docker packs the app into an image that starts with the same python run.py command.",
+            "Spaces is file storage for the receipt. The upload runs only when the keys are set.",
         ]),
     )
     bullet_card(
@@ -330,14 +330,21 @@ def build_pdf():
     pdf.showPage()
 
     frame(2, "Methods and features")
-    card(0.4, 1.45, 6.2, 5.4, "How it is built", as_bullets([
-        "Flask application factory, blueprints, and a session cart.",
-        "Passwords are stored as hashes. Cookies are HTTP-only.",
-        "SQLite by default. Postgres through DATABASE_URL.",
-        "pytest and GitHub Actions on Python 3.11.",
-        "A Docker image runs the same python run.py command.",
-        "DigitalOcean Spaces stores the receipt when keys are set.",
-    ]))
+    card(0.4, 1.45, 6.2, 5.4, "How it is built", [
+        "•  The app factory builds Flask.",
+        "   Blueprints group the routes.",
+        "   The cart lives in the session.",
+        "•  A hash stands in for the password.",
+        "   HTTP-only hides the cookie.",
+        "•  SQLite is the local file database.",
+        "   DATABASE_URL switches it to Postgres.",
+        "•  pytest runs the tests. Actions reruns",
+        "   them on each push, on Python 3.11.",
+        "•  Docker packs the app into an image",
+        "   that starts with python run.py.",
+        "•  Spaces stores the receipt file.",
+        "   It runs only when the keys are set.",
+    ])
     card(6.85, 1.45, 6.05, 5.4, "What a shopper and the staff get", as_bullets([
         "Catalog, filters, and a cart capped at 20 of one item.",
         "Checkout saves the order, so a refresh does not order twice.",

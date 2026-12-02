@@ -25,11 +25,12 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 
 **Methods**
 
-- Flask application factory, blueprints, and a session cart
-- Passwords stored as hashes. Session cookies are HTTP-only
-- SQLite by default, with Postgres available through `DATABASE_URL`
-- pytest, GitHub Actions on Python 3.11, and a Docker image
-- DigitalOcean Spaces for receipt files when the keys are set
+- The app factory is the function that builds Flask. Blueprints group the routes. The cart lives in the session.
+- A hash stands in for the password and cannot be reversed. HTTP-only hides the cookie from page scripts.
+- SQLite is the local file database. `DATABASE_URL` points the same app at Postgres.
+- pytest runs the tests here. GitHub Actions reruns them on every push, on Python 3.11.
+- Docker packs the app into an image that starts with the same `python run.py` command.
+- Spaces is file storage for the receipt. The upload runs only when the keys are set.
 
 **Features**
 
