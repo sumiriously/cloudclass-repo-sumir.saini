@@ -6,11 +6,20 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 
 ## Slide 1 — Problem, customer, and value
 
-**Problem.** A small shop can show products and take a cart, then lose the sale when the session ends. There is nothing to pack, no receipt file, and no way to see whether the running site is healthy.
+**Problem.** An independent shop cannot afford a site that drops a sale, goes down, or leaves orders and passwords exposed.
 
-**Ideal customer.** An independent surf shop: one owner, one employee, and surfers who want boards and accessories. The shopper should be able to check out without creating an account first. The employee should be able to see every order.
+- A cart can take the sale and then forget it when the session ends.
+- One process is a single point of failure, with no view of whether the site is healthy.
+- Staff have no warning when someone keeps trying the wrong password.
 
-**Value.** Browse, keep a cart, and place an order in the browser. The order, the line items, and a receipt remain after the cart is cleared. Staff move the order from placed to delivered. While the process is running, staff can see requests, errors, and repeated failed sign-ins.
+**Ideal customer.** The owner of an independent surf shop, with one employee, selling boards and accessories to local surfers. The owner relies on the site during the day: pages have to load quickly, checkout has to stay up, and customer orders have to stay private. Shoppers can check out before they create an account. Only the owner’s staff account should see every order.
+
+**Value.** The shop is built to be fast, reliable, and secure.
+
+- Pages are small and server-rendered, so they load quickly.
+- The order and the receipt remain after the cart is cleared.
+- Passwords are hashed, and only staff can open every order and the monitor.
+- A second copy can take traffic if one process stops.
 
 ## Slide 2 — Methods and features
 

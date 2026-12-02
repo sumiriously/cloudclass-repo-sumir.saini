@@ -119,30 +119,32 @@ def build_pptx():
     deck.slides.add_slide(blank)
     slide1, slide2, slide3, slide4, slide5 = list(deck.slides)
 
-    chrome(slide1, 1, "A shop that remembers the order")
+    chrome(slide1, 1, "Fast, reliable, and secure")
     bullet_card(
         slide1, 0.4, 1.4, 4.05, 5.45, "Problem",
-        [
-            "A cart can take a sale and then forget it when the session ends.",
-            "",
-            "Staff have nothing to pack, no receipt file, and no view of the running site.",
-        ],
+        as_bullets([
+            "A cart can take the sale and then forget it when the session ends.",
+            "One process is a single point of failure, with no view of the running site.",
+            "Staff get no warning when someone keeps trying the wrong password.",
+        ]),
     )
     bullet_card(
         slide1, 4.65, 1.4, 4.05, 5.45, "Ideal customer",
-        [
-            "An independent surf shop: one owner and one employee.",
-            "",
-            "Surfers who want boards and accessories, and who can check out before they create an account.",
-        ],
+        as_bullets([
+            "An independent surf shop owner, with one employee.",
+            "They sell boards and accessories to local surfers.",
+            "The owner relies on a site that is fast, reliable, and secure.",
+            "Shoppers can check out before they create an account.",
+        ]),
     )
     bullet_card(
         slide1, 8.9, 1.4, 4.0, 5.45, "Value",
-        [
-            "Browse, keep a cart, and place the order in the browser.",
-            "",
-            "The order and receipt stay after checkout. Staff update status and can see failed sign-ins while the app is running.",
-        ],
+        as_bullets([
+            "Small server-rendered pages load quickly.",
+            "The order and receipt stay after checkout.",
+            "Passwords are hashed. Only staff see every order and the monitor.",
+            "Another copy can take traffic if one process stops.",
+        ]),
     )
 
     chrome(slide2, 2, "Methods and features")
@@ -294,31 +296,33 @@ def build_pdf():
         text(left + 0.22, top + 0.18, heading, 15, TEAL, "Helvetica-Bold")
         wrap(left + 0.22, top + 0.62, width - 0.4, lines, 12, INK, 16)
 
-    frame(1, "A shop that remembers the order")
+    frame(1, "Fast, reliable, and secure")
     card(0.4, 1.45, 4.05, 5.4, "Problem", [
-        "A cart can take a sale and then",
-        "forget it when the session ends.",
-        "",
-        "Staff have nothing to pack, no",
-        "receipt file, and no view of the",
-        "running site.",
+        "•  A cart can take the sale and",
+        "   then forget it.",
+        "•  One process is a single point",
+        "   of failure.",
+        "•  No warning when someone keeps",
+        "   trying the wrong password.",
     ])
     card(4.65, 1.45, 4.05, 5.4, "Ideal customer", [
-        "An independent surf shop: one",
-        "owner and one employee.",
-        "",
-        "Surfers who want boards and",
-        "accessories, and who can check",
-        "out before creating an account.",
+        "•  An independent surf shop",
+        "   owner and one employee.",
+        "•  Boards and accessories for",
+        "   local surfers.",
+        "•  The owner needs a site that",
+        "   is fast, reliable, and secure.",
+        "•  Checkout works before an",
+        "   account is created.",
     ])
     card(8.9, 1.45, 4.0, 5.4, "Value", [
-        "Browse, keep a cart, and place",
-        "the order in the browser.",
-        "",
-        "The order and receipt stay after",
-        "checkout. Staff update status and",
-        "can see failed sign-ins while the",
-        "app is running.",
+        "•  Small pages load quickly.",
+        "•  The order and receipt stay",
+        "   after checkout.",
+        "•  Passwords are hashed. Only",
+        "   staff see every order.",
+        "•  Another copy can take traffic",
+        "   if one process stops.",
     ])
     pdf.showPage()
 
