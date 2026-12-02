@@ -2,7 +2,7 @@
 
 This repository is used by Sumir Saini for exercises for the Managing Web Applications Course.
 
-Full documentation of features, configuration, and challenges is in [DOCUMENTATION.md](DOCUMENTATION.md).
+Full documentation of features, configuration, challenges, and the final test pass is in [DOCUMENTATION.md](DOCUMENTATION.md).
 
 The final presentation is [PRESENTATION.md](PRESENTATION.md), with the same slides in [PRESENTATION.pptx](PRESENTATION.pptx) and [PRESENTATION.pdf](PRESENTATION.pdf).
 

@@ -431,6 +431,19 @@ th {
 
 @media (max-width: 800px) {
   .hero, .detail, .cart-layout, .grid { grid-template-columns: 1fr; }
-  .nav-wrap { min-height: 64px; }
+  .nav-wrap {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    min-height: 64px;
+    padding: 0.55rem 0 0.7rem;
+  }
+  .nav-links {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 0.25rem 0.7rem;
+  }
   .container { padding: 1.1rem; }
+  .inline-form { flex-wrap: wrap; }
+  th, td { padding: 0.7rem 0.45rem; }
+  .site-footer .footer-inner { flex-wrap: wrap; }
 }
