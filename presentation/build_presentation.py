@@ -134,7 +134,8 @@ def build_pptx():
             "An independent surf shop owner, with one employee.",
             "They sell boards and accessories to local surfers.",
             "The owner relies on a site that is fast, reliable, and secure.",
-            "Shoppers can check out before they create an account.",
+            "A one-time buyer can purchase without logging in.",
+            "A repeat customer can return with the same email and see past orders.",
         ]),
     )
     bullet_card(
@@ -167,7 +168,7 @@ def build_pptx():
             "Customers see their own email. Staff see every order and set the status.",
             "A receipt goes to Spaces, or to a local file when Spaces is off.",
             "Staff open /ui/monitor for uptime, errors, and failed sign-ins.",
-            "A separate demo spreads traffic across four local copies.",
+            "A practice demo, separate from the shop, runs four copies of one page. Each visit goes to the next copy.",
         ]),
     )
 
@@ -312,8 +313,10 @@ def build_pdf():
         "   local surfers.",
         "•  The owner needs a site that",
         "   is fast, reliable, and secure.",
-        "•  Checkout works before an",
-        "   account is created.",
+        "•  A one-time buyer can purchase",
+        "   without logging in.",
+        "•  A repeat customer returns with",
+        "   the same email and past orders.",
     ])
     card(8.9, 1.45, 4.0, 5.4, "Value", [
         "•  Small pages load quickly.",
@@ -341,8 +344,10 @@ def build_pdf():
         "Customers see their email. Staff see every order.",
         "A receipt goes to Spaces, or to a local file.",
         "Staff open /ui/monitor for uptime, errors, and failures.",
-        "A separate demo spreads traffic across four copies.",
-    ]))
+    ]) + [
+        "•  Not the shop: four copies of one page.",
+        "   Each visit goes to the next copy.",
+    ])
     pdf.showPage()
 
     frame(3, "Review, challenges, and fixes")

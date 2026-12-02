@@ -12,7 +12,7 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 - One process is a single point of failure, with no view of whether the site is healthy.
 - Staff have no warning when someone keeps trying the wrong password.
 
-**Ideal customer.** The owner of an independent surf shop, with one employee, selling boards and accessories to local surfers. The owner relies on the site during the day: pages have to load quickly, checkout has to stay up, and customer orders have to stay private. Shoppers can check out before they create an account. Only the owner’s staff account should see every order.
+**Ideal customer.** The owner of an independent surf shop, with one employee, selling boards and accessories to local surfers. The owner relies on the site during the day: pages have to load quickly, checkout has to stay up, and customer orders have to stay private. A one-time buyer can purchase without logging in. A repeat customer can come back, sign in with the same email, and see earlier orders. Only the owner’s staff account should see every order.
 
 **Value.** The shop is built to be fast, reliable, and secure.
 
@@ -38,7 +38,7 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 - A customer sees orders for their email. The staff account sees every order and sets the status
 - Each order writes a receipt to Spaces, or to a local file when Spaces is not configured
 - `/ui/monitor` shows uptime, request counts, errors, and failed sign-ins for the staff account
-- A separate round-robin demo spreads requests across four local copies
+- A practice demo, separate from the shop, runs four copies of one page. Each visit is sent to the next copy.
 
 ## Slide 3 — Code review, challenges, and solutions
 
