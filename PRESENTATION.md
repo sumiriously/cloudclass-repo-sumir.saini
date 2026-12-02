@@ -6,25 +6,25 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 
 ## Slide 1 — Problem, customer, and value
 
-**Problem.** An independent shop cannot afford a site that drops a sale, goes down, or leaves orders and passwords exposed.
+**Problem.** A small business owner needs a way to track sales for his surf shop. He may be limited technically, and money and time are limited, so a more robust site is hard to maintain.
 
-- A cart can take the sale and then forget it when the session ends.
-- One process is a single point of failure, with no view of whether the site is healthy.
-- Staff have no warning when someone keeps trying the wrong password.
+- A small business owner needs a way to track sales for his surf shop.
+- He may be limited technically.
+- Money and time are limited, so a more robust site is hard to maintain.
 
 **Ideal customer.** The owner of an independent surf shop, with one employee, selling boards and accessories to local surfers.
 
-- Fast: the pages have to answer quickly during the day.
-- Reliable: a sale has to stay even if one process stops.
-- Secure: passwords stay hashed, and only staff see every order.
-- A one-time buyer can purchase without logging in.
-- A repeat customer can come back with the same email and see earlier orders.
+- An independent surf shop owner, with one employee.
+- Boards and accessories for local surfers.
 
 **Value.**
 
-- Fast: pages are small and server-rendered, so they load quickly.
-- Reliable: the order and the receipt remain after checkout, and a second copy can take traffic if one process stops.
-- Secure: passwords are hashed, and only staff can open every order and the monitor.
+- Fast: pages answer quickly.
+- Reliable: the sale stays if one process stops.
+- Secure: passwords are hashed. Only staff see every order.
+- A one-time buyer can purchase without logging in.
+- A repeat customer returns with the same email and past orders.
+- It is cost efficient and easy to maintain.
 
 ## Slide 2 — Methods and features
 

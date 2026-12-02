@@ -123,9 +123,9 @@ def build_pptx():
     bullet_card(
         slide1, 0.4, 1.4, 4.05, 5.45, "Problem",
         as_bullets([
-            "A cart can take the sale and then forget it when the session ends.",
-            "One process is a single point of failure, with no view of the running site.",
-            "Staff get no warning when someone keeps trying the wrong password.",
+            "A small business owner needs a way to track sales for his surf shop.",
+            "He may be limited technically.",
+            "Money and time are limited, so a more robust site is hard to maintain.",
         ]),
         space_after=14,
     )
@@ -134,20 +134,18 @@ def build_pptx():
         as_bullets([
             "An independent surf shop owner, with one employee.",
             "They sell boards and accessories to local surfers.",
-            "Fast: the pages have to answer quickly during the day.",
-            "Reliable: a sale has to stay even if one process stops.",
-            "Secure: passwords stay hashed, and only staff see every order.",
-            "A one-time buyer can purchase without logging in.",
-            "A repeat customer can return with the same email and see past orders.",
         ]),
         space_after=14,
     )
     bullet_card(
         slide1, 8.9, 1.4, 4.0, 5.45, "Value",
         as_bullets([
-            "Fast: small server-rendered pages load quickly.",
-            "Reliable: the order and receipt stay, and another copy can take traffic.",
-            "Secure: passwords are hashed. Only staff see every order and the monitor.",
+            "Fast: pages answer quickly.",
+            "Reliable: the sale stays if one process stops.",
+            "Secure: passwords are hashed. Only staff see every order.",
+            "A one-time buyer can purchase without logging in.",
+            "A repeat customer can return with the same email and see past orders.",
+            "It is cost efficient and easy to maintain.",
         ]),
         space_after=14,
     )
@@ -306,14 +304,13 @@ def build_pdf():
 
     frame(1, "Fast, reliable, and secure")
     card(0.4, 1.45, 4.05, 5.4, "Problem", [
-        "•  A cart can take the sale and",
-        "   then forget it.",
+        "•  A small owner needs a way to",
+        "   track his surf shop sales.",
         "",
-        "•  One process is a single point",
-        "   of failure.",
+        "•  Technical skill may be limited.",
         "",
-        "•  No warning when someone keeps",
-        "   trying the wrong password.",
+        "•  Money and time are limited, so",
+        "   a heavier site is hard to keep.",
     ])
     card(4.65, 1.45, 4.05, 5.4, "Ideal customer", [
         "•  An independent surf shop",
@@ -321,7 +318,8 @@ def build_pdf():
         "",
         "•  Boards and accessories for",
         "   local surfers.",
-        "",
+    ])
+    card(8.9, 1.45, 4.0, 5.4, "Value", [
         "•  Fast: pages answer quickly.",
         "",
         "•  Reliable: the sale stays if",
@@ -335,15 +333,9 @@ def build_pdf():
         "",
         "•  A repeat customer returns with",
         "   the same email and past orders.",
-    ])
-    card(8.9, 1.45, 4.0, 5.4, "Value", [
-        "•  Fast: small pages load quickly.",
         "",
-        "•  Reliable: the order stays, and",
-        "   another copy can take traffic.",
-        "",
-        "•  Secure: passwords are hashed.",
-        "   Only staff see every order.",
+        "•  Cost efficient and easy",
+        "   to maintain.",
     ])
     pdf.showPage()
 
