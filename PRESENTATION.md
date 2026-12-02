@@ -28,22 +28,22 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 
 ## Slide 2 — Methods and features
 
-**Methods**
+**How it is built**
 
-- The app factory is the function that builds Flask. Blueprints group the routes. The cart lives in the session.
-- A hash stands in for the password and cannot be reversed. HTTP-only hides the cookie from page scripts.
-- SQLite is the local file database. `DATABASE_URL` points the same app at Postgres.
-- pytest runs the tests here. GitHub Actions reruns them on every push, on Python 3.11.
-- Docker packs the app into an image that starts with the same `python run.py` command.
-- Spaces is file storage for the receipt. The upload runs only when the keys are set.
+- The app factory builds Flask. Blueprints group the routes. The cart lives in the session.
+- Passwords are hashes. HTTP-only cookies and security headers go out with every response.
+- SQLite is local. `DATABASE_URL` points the same models at hosted Postgres.
+- GitHub Actions runs the tests on Python 3.11 and builds the Docker image. The image is not published.
+- The image starts with `python run.py`, the same command a Droplet or App Platform would run.
+- Spaces stores a private receipt when the keys are set. Otherwise the file stays on the server.
 
-**Features**
+**What a shopper and the staff get**
 
-- Public catalog with category filters, product pages, and a cart capped at 20 of one item
-- Checkout saves the order and redirects, so a refresh does not place a second order
-- A customer sees orders for their email. The staff account sees every order and sets the status
-- Each order writes a receipt to Spaces, or to a local file when Spaces is not configured
-- `/ui/monitor` shows uptime, request counts, errors, and failed sign-ins for the staff account
+- Catalog, filters, and a cart capped at 20. A quantity of 0 is refused.
+- A guest can check out. The order follows that email after they sign in.
+- Checkout saves the order, then redirects, so a refresh does not place a second order.
+- Staff set the status. The receipt download is limited to that order.
+- `/health` is public. The monitor is staff-only and does not store the password.
 - A load balancer sends each visit to the next of four page copies.
 
 ## Slide 3 — Code review, challenges, and solutions
@@ -67,13 +67,15 @@ The same five slides are in `PRESENTATION.pptx` and `PRESENTATION.pdf`.
 
 AI was used to fine-tune the application code and these notes.
 
-## Slide 4 — Configuration and the test run
+## Slide 4 — Cloud integration and the test run
+
+- Spaces keeps a private receipt. Blank keys, or a failed upload, leave the file on the server.
+- `DATABASE_URL` points the same models at Postgres. Local runs and tests stay on SQLite.
+- GitHub Actions builds the Docker image on every push and does not publish it.
+- `/health` returns status, uptime, and the request total. Paths stay off that response.
+- 28 tests passed. There is no public URL, and checkout does not charge a card.
 
 Copy `ecommerce_app/.env.example` to `.env`. The settings that change behavior are `SECRET_KEY`, `DATABASE_URL`, `PORT`, `ADMIN_EMAIL`, and the Spaces key, secret, bucket, and region. `.env` is not committed.
-
-The shop suite passed 28 tests, covering accounts, the catalog and cart, orders, the Spaces fallback, and the monitor. GitHub Actions runs that suite on every push to `main`.
-
-There is no public live URL. GitHub Pages serves files, and this shop needs a running Python process. A host such as a DigitalOcean Droplet or App Platform can run `python run.py` with the same variables.
 
 The staff monitor, captured in a local browser, is `ecommerce_app/screenshots/01-monitor.png`. The storefront is `ecommerce_app/screenshots/02-shop-home.png`.
 

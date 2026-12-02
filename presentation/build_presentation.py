@@ -156,23 +156,23 @@ def build_pptx():
     bullet_card(
         slide2, 0.4, 1.4, 6.2, 5.45, "How it is built",
         as_bullets([
-            "The app factory is the function that builds Flask. Blueprints group the routes. The cart lives in the session.",
-            "A hash stands in for the password and cannot be reversed. HTTP-only hides the cookie from page scripts.",
-            "SQLite is the local file database. DATABASE_URL points the same app at Postgres.",
-            "pytest runs the tests here. GitHub Actions reruns them on every push, on Python 3.11.",
-            "Docker packs the app into an image that starts with the same python run.py command.",
-            "Spaces is file storage for the receipt. The upload runs only when the keys are set.",
+            "The app factory builds Flask. Blueprints group the routes. The cart lives in the session.",
+            "Passwords are hashes. HTTP-only cookies and security headers go out with every response.",
+            "SQLite is local. DATABASE_URL points the same models at hosted Postgres.",
+            "GitHub Actions runs the tests on Python 3.11 and builds the Docker image. The image is not published.",
+            "The image starts with python run.py, the same command a Droplet or App Platform would run.",
+            "Spaces stores a private receipt when the keys are set. Otherwise the file stays on the server.",
         ]),
         space_after=14,
     )
     bullet_card(
         slide2, 6.85, 1.4, 6.05, 5.45, "What a shopper and the staff get",
         as_bullets([
-            "Catalog, category filters, and a cart capped at 20 of one item.",
-            "Checkout saves the order and redirects, so a refresh does not order twice.",
-            "Customers see their own email. Staff see every order and set the status.",
-            "A receipt goes to Spaces, or to a local file when Spaces is off.",
-            "Staff open /ui/monitor for uptime, errors, and failed sign-ins.",
+            "Catalog, filters, and a cart capped at 20. A quantity of 0 is refused.",
+            "A guest can check out. The order follows that email after they sign in.",
+            "Checkout saves the order, then redirects, so a refresh does not order twice.",
+            "Staff set the status. The receipt download is limited to that order.",
+            "/health is public. The monitor is staff-only and does not store the password.",
             "A load balancer sends each visit to the next of four page copies.",
         ]),
         space_after=14,
@@ -205,16 +205,17 @@ def build_pptx():
         add_text(slide3, 8.5, top, 4.1, 0.55, [fix], 14, MUTED)
         top += 0.72
 
-    chrome(slide4, 4, "Configured, tested, and running")
+    chrome(slide4, 4, "Cloud integration and the test run")
     bullet_card(
-        slide4, 0.4, 1.4, 6.15, 5.45, "Proof and setup",
-        [
-            "28 tests passed: accounts, cart, orders, Spaces fallback, and the monitor.",
-            "GitHub Actions runs that suite on every push to main.",
-            ".env holds SECRET_KEY, DATABASE_URL, ADMIN_EMAIL, and the Spaces settings. It is not committed.",
-            "There is no public live URL. The shop needs a Python process, so GitHub Pages cannot host it.",
-            "A Droplet or App Platform can run it with the same variables.",
-        ],
+        slide4, 0.4, 1.4, 6.15, 5.45, "What connects to the cloud",
+        as_bullets([
+            "Spaces keeps a private receipt. Blank keys, or a failed upload, leave the file on the server.",
+            "DATABASE_URL points the same models at Postgres. Local runs and tests stay on SQLite.",
+            "Actions builds the Docker image on every push and does not publish it.",
+            "/health returns status, uptime, and the request total. Paths stay off that response.",
+            "28 tests passed. There is no public URL, and checkout does not charge a card.",
+        ]),
+        space_after=12,
     )
     if SHOT.exists():
         slide4.shapes.add_picture(str(SHOT), Inches(6.8), Inches(1.5), Inches(6.05), Inches(5.2))
@@ -350,35 +351,39 @@ def build_pdf():
     card(0.4, 1.45, 6.2, 5.4, "How it is built", [
         "•  The app factory builds Flask.",
         "   Blueprints group the routes.",
-        "   The cart lives in the session.",
         "",
-        "•  A hash stands in for the password.",
-        "   HTTP-only hides the cookie.",
+        "•  Hashes, HTTP-only cookies, and",
+        "   security headers on each response.",
         "",
-        "•  SQLite is the local file database.",
-        "   DATABASE_URL switches it to Postgres.",
+        "•  SQLite locally. DATABASE_URL points",
+        "   the same models at Postgres.",
         "",
-        "•  pytest runs the tests. Actions reruns",
-        "   them on each push, on Python 3.11.",
+        "•  Actions runs the tests and builds",
+        "   the image. It does not publish it.",
         "",
-        "•  Docker packs the app into an image",
-        "   that starts with python run.py.",
+        "•  The image starts with python run.py,",
+        "   the command a host would run.",
         "",
-        "•  Spaces stores the receipt file.",
-        "   It runs only when the keys are set.",
+        "•  Spaces stores a private receipt when",
+        "   the keys are set. Otherwise, disk.",
     ])
     card(6.85, 1.45, 6.05, 5.4, "What a shopper and the staff get", [
-        "•  Catalog, filters, and a cart capped at 20 of one item.",
+        "•  Catalog, filters, and a cart capped at 20.",
         "",
-        "•  Checkout saves the order, so a refresh does not order twice.",
+        "•  A guest can check out. The order",
+        "   follows that email.",
         "",
-        "•  Customers see their email. Staff see every order.",
+        "•  Checkout saves, then redirects, so a",
+        "   refresh does not order twice.",
         "",
-        "•  A receipt goes to Spaces, or to a local file.",
+        "•  Staff set the status. The receipt",
+        "   download is limited to that order.",
         "",
-        "•  Staff open /ui/monitor for uptime, errors, and failures.",
+        "•  /health is public. The monitor is",
+        "   staff-only.",
         "",
-        "•  A load balancer sends each visit to the next of four page copies.",
+        "•  A load balancer sends each visit to",
+        "   the next of four page copies.",
     ])
     pdf.showPage()
 
@@ -411,21 +416,22 @@ def build_pdf():
         top += 0.7
     pdf.showPage()
 
-    frame(4, "Configured, tested, and running")
-    card(0.4, 1.45, 6.2, 5.4, "Proof and setup", [
-        "28 tests passed: accounts, cart, orders,",
-        "Spaces fallback, and the monitor.",
+    frame(4, "Cloud integration and the test run")
+    card(0.4, 1.45, 6.2, 5.4, "What connects to the cloud", [
+        "•  Spaces keeps a private receipt.",
+        "   Blank keys stay on the server.",
         "",
-        "GitHub Actions runs that suite on every",
-        "push to main.",
+        "•  DATABASE_URL points the same models",
+        "   at Postgres. Tests stay on SQLite.",
         "",
-        ".env holds the secret, database, staff",
-        "email, and Spaces settings. It is not",
-        "committed.",
+        "•  Actions builds the Docker image on",
+        "   each push and does not publish it.",
         "",
-        "There is no public live URL. GitHub Pages",
-        "cannot run Flask. A Droplet or App",
-        "Platform can, with the same variables.",
+        "•  /health reports status, uptime, and",
+        "   the request total. Paths stay off it.",
+        "",
+        "•  28 tests passed. No public URL, and",
+        "   checkout does not charge a card.",
     ])
     if SHOT.exists():
         pdf.drawImage(
